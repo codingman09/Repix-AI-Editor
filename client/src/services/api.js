@@ -33,6 +33,10 @@ export async function apiRequest(endpoint, options = {}, retry = true) {
     if (newToken) {
       return apiRequest(endpoint, options, false);
     }
+    localStorage.removeItem("repix_token");
+    localStorage.removeItem("repix_user");
+    window.location.href = "/login";
+    throw new Error("Session expired. Please sign in again.");
   }
 
   const data = await res.json().catch(() => ({}));
