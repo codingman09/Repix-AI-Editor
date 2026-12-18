@@ -35,15 +35,23 @@ export default function RegisterPage() {
       addToast("Please agree to the Terms of Service", "error");
       return;
     }
-    await register(name, email, password);
-    setWelcomeEmail({ name, email, password, workspace: workspace || "Personal Studio" });
-    addToast(`Welcome email sent to ${email}`, "success");
+    try {
+      await register(name, email, password);
+      addToast("Account created! 30 Free Credits added.", "success");
+      navigate("/dashboard");
+    } catch (err) {
+      addToast(err.message || "Registration failed", "error");
+    }
   };
 
   const handleGoogle = async () => {
-    const u = await loginWithGoogle();
-    setWelcomeEmail({ name: u.name, email: u.email, password: "Google OAuth (No Password)", workspace: "REPIX Studio" });
-    addToast(`Welcome email sent to ${u.email}`, "success");
+    try {
+      await loginWithGoogle();
+      addToast("Account created via Google!", "success");
+      navigate("/dashboard");
+    } catch (err) {
+      addToast(err.message || "Google sign-up failed", "error");
+    }
   };
 
   return (
